@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم أمين المكتبة - Book Nest</title>
+    
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deeppink: '#8A4F66', 
+                        softpink: '#FDF7F8', 
+                        gold: '#D4AF37',
+                        textdark: '#3B2830',
+                        adminbg: '#f8f9fa'
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #f8f9fa; }
+        .sidebar-link.active {
+            background-color: rgba(138, 79, 102, 0.1);
+            color: #8A4F66;
+            border-right: 4px solid #8A4F66;
+            font-weight: bold;
+        }
+        .view-section { transition: opacity 0.3s ease; }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body class="font-sans text-textdark antialiased h-screen flex overflow-hidden selection:bg-gold selection:text-white">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white shadow-xl border-l border-gray-100 flex flex-col z-20 hidden md:flex shrink-0">
+        <div class="h-20 flex items-center justify-center border-b border-gray-50 px-6">
+            <a href="index.html" class="flex items-center gap-2">
+                <img src="1222250.png" alt="Book Nest Icon" class="h-10 md:h-12 w-auto object-contain">
+                <div class="text-xl font-bold tracking-widest text-[#172c42]">
+                    BOOK<span class="text-gold mx-1">✦</span>NEST
+                </div>
+            </a>
+        </div>
+
+        <!-- Librarian Profile -->
+        <div class="p-6 border-b border-gray-50 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-gold text-white flex items-center justify-center text-xl shadow-md">
+                <i class="fa-solid fa-clipboard-user"></i>
+            </div>
+            <div>
+                <p id="librarian-name" class="font-bold text-sm text-textdark truncate">جاري التحميل...</p>
+                <p class="text-xs text-gray-400">أمين مكتبة</p>
+            </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex-1 py-4 space-y-1 overflow-y-auto">
+            <button onclick="switchTab('dashboard')" id="tab-dashboard" class="sidebar-link active flex items-center gap-3 px-6 py-3 text-gray-500 hover:bg-gray-50 transition w-full text-right">
+                <i class="fa-solid fa-desktop w-5 text-center"></i>
+                <span>لوحة المتابعة</span>
+            </button>
+            <button onclick="switchTab('borrows')" id="tab-borrows" class="sidebar-link flex items-center gap-3 px-6 py-3 text-gray-500 hover:bg-gray-50 transition w-full text-right">
+                <i class="fa-solid fa-hand-holding-hand w-5 text-center"></i>
+                <span>عمليات الاستعارة</span>
+            </button>
+            <button onclick="switchTab('reservations')" id="tab-reservations" class="sidebar-link flex items-center gap-3 px-6 py-3 text-gray-500 hover:bg-gray-50 transition w-full text-right">
+                <i class="fa-solid fa-bell-concierge w-5 text-center"></i>
+                <span>الحجوزات وقوائم الانتظار</span>
+            </button>
+        </nav>
+
+        <!-- Logout -->
+        <div class="p-4 border-t border-gray-50">
+            <button onclick="logout()" class="flex items-center gap-3 px-4 py-2 w-full text-red-500 hover:bg-red-50 rounded-xl transition font-bold text-sm">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>تسجيل الخروج</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col h-screen overflow-hidden bg-adminbg">
+        
+        <!-- Topbar -->
+        <header class="h-20 bg-white/80 backdrop-blur border-b border-gray-100 flex items-center justify-between px-8 z-10 shrink-0">
+            <div class="flex items-center gap-4">
+                <button class="md:hidden text-gray-500 hover:text-deeppink text-xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h2 id="page-title" class="text-xl font-bold text-deeppink">لوحة المتابعة اليومية</h2>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div id="auth-status-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-gray-100 text-gray-400">
+                    Checking Auth...
+                </div>
+                <button class="w-10 h-10 rounded-full bg-gray-50 text-gray-500 hover:text-deeppink flex items-center justify-center relative transition">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
+                </button>
+                <a href="index.html" target="_blank" class="text-sm font-bold text-gold hover:text-yellow-600 transition flex items-center gap-2">
+                    الموقع <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+            </div>
+        </header>
+
+        <!-- Scrollable Views -->
+        <main class="flex-1 overflow-y-auto p-8 relative">
+            
+            <!-- Loader Overlay -->
+            <div id="auth-loader" class="absolute inset-0 bg-white z-50 flex flex-col items-center justify-center transition-opacity duration-300">
+                <i class="fa-solid fa-circle-notch fa-spin text-4xl text-deeppink mb-4"></i>
+                <p class="text-gray-500 font-bold">جاري التحقق من الصلاحيات...</p>
+            </div>
+
+            <!-- ================= VIEW: Dashboard ================= -->
+            <div id="view-dashboard" class="view-section space-y-8">
+                
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-400 font-bold mb-1">استعارات نشطة (تحتاج استلام)</p>
+                            <h3 id="stat-pending" class="text-3xl font-extrabold text-orange-500">5</h3>
+                        </div>
+                        <div class="w-14 h-14 rounded-full bg-orange-50 text-orange-500 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-400 font-bold mb-1">كتب خارج المكتبة حالياً</p>
+                            <h3 id="stat-active" class="text-3xl font-extrabold text-blue-500">28</h3>
+                        </div>
+                        <div class="w-14 h-14 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-book-reader"></i>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-400 font-bold mb-1">كتب محجوزة</p>
+                            <h3 id="stat-reserved" class="text-3xl font-extrabold text-purple-500">12</h3>
+                        </div>
+                        <div class="w-14 h-14 rounded-full bg-purple-50 text-purple-500 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-bookmark"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions (Scanner Simulation) -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 text-center">
+                    <h3 class="text-xl font-bold text-textdark mb-2">نظام الباركود السريع</h3>
+                    <p class="text-gray-500 text-sm mb-6">قم بتأكيد تسليم أو إرجاع الكتب بسرعة عبر ماسح الباركود</p>
+                    <div class="max-w-md mx-auto relative">
+                        <i class="fa-solid fa-barcode absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 text-xl"></i>
+                        <input type="text" placeholder="مرر جهاز الباركود هنا أو أدخل رقم المعاملة..." class="w-full pl-4 pr-12 py-4 rounded-xl bg-gray-50 border border-gray-200 text-center text-lg outline-none focus:border-deeppink focus:ring-1 focus:ring-deeppink transition">
+                    </div>
+                    <div class="flex gap-4 justify-center mt-4">
+                        <button onclick="showToast('تم تأكيد الاستعارة وتسليم الكتاب للعضو', 'success')" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2.5 px-6 rounded-xl transition shadow-md">
+                            تأكيد خروج الكتاب
+                        </button>
+                        <button onclick="showToast('تم إرجاع الكتاب للمكتبة بنجاح', 'success')" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-6 rounded-xl transition shadow-md">
+                            تأكيد إرجاع الكتاب
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= VIEW: Borrows Management ================= -->
+            <div id="view-borrows" class="view-section hidden space-y-6">
+                
+                <div class="flex justify-between items-center bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="font-bold text-lg text-deeppink"><i class="fa-solid fa-list-check ml-2"></i> سجل الاستعارات النشطة</h3>
+                    <div class="relative w-64">
+                        <i class="fa-solid fa-search absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" placeholder="بحث باسم العضو أو الكتاب..." class="w-full pl-4 pr-10 py-2.5 rounded-xl bg-gray-50 border-none text-sm outline-none focus:ring-1 focus:ring-deeppink">
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right text-gray-500">
+                            <thead class="text-xs text-gray-700 uppercase bg-pink-50 border-b border-pink-100">
+                                <tr>
+                                    <th scope="col" class="px-6 py-4">رقم العملية</th>
+                                    <th scope="col" class="px-6 py-4">اسم العضو</th>
+                                    <th scope="col" class="px-6 py-4">الكتاب</th>
+                                    <th scope="col" class="px-6 py-4">تاريخ الاستلام/الإرجاع</th>
+                                    <th scope="col" class="px-6 py-4">الحالة</th>
+                                    <th scope="col" class="px-6 py-4 text-center">إجراء (أمين المكتبة)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="borrows-table-body" class="divide-y divide-gray-100">
+                                <!-- Data populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= VIEW: Reservations Management ================= -->
+            <div id="view-reservations" class="view-section hidden space-y-6">
+                
+                <div class="flex justify-between items-center bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="font-bold text-lg text-deeppink"><i class="fa-solid fa-bell-concierge ml-2"></i> إدارة المحجوزات</h3>
+                    <button onclick="showToast('تم تحديث القائمة بنجاح', 'success')" class="bg-gray-100 text-gray-600 font-bold py-2.5 px-4 rounded-xl hover:bg-gray-200 transition text-sm">
+                        <i class="fa-solid fa-rotate-right"></i> تحديث
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right text-gray-500">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-50 border-b border-gray-100">
+                                <tr>
+                                    <th scope="col" class="px-6 py-4">رقم الحجز</th>
+                                    <th scope="col" class="px-6 py-4">اسم العضو</th>
+                                    <th scope="col" class="px-6 py-4">الكتاب المطلوب</th>
+                                    <th scope="col" class="px-6 py-4">تاريخ الطلب</th>
+                                    <th scope="col" class="px-6 py-4">حالة التوفر</th>
+                                    <th scope="col" class="px-6 py-4 text-center">إجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reservations-table-body" class="divide-y divide-gray-100">
+                                <!-- Data populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-3"></div>
+
+    <!-- Firebase Auth & Operations Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Configuration
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'book-nest-demo';
+        
+        let auth, db;
+        const loader = document.getElementById('auth-loader');
+
+        // SAFE REDIRECT FUNCTION (Prevents empty URL errors)
+        const safeRedirect = (path) => {
+            if (path && path.length > 0) {
+                window.location.href = path;
+            } else {
+                console.error("Attempted to redirect to an empty URL");
+            }
+        };
+
+        // ====== 1. Auth Logic ======
+        try {
+            const app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+
+            const initAuth = async () => {
+                try {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                } catch (error) {
+                    console.error("Auth Init Error:", error);
+                    enforceProtection(false);
+                }
+            };
+            initAuth();
+
+            onAuthStateChanged(auth, async (user) => {
+                const badge = document.getElementById('auth-status-badge');
+                if (user) {
+                    try {
+                        const userRef = doc(db, 'artifacts', appId, 'users', user.uid, 'account', 'profile');
+                        const docSnap = await getDoc(userRef);
+                        
+                        // السماح للأمين المكتبة (librarian) أو المدير (admin) بدخول هذه اللوحة
+                        if (docSnap.exists() && (docSnap.data().role === 'librarian' || docSnap.data().role === 'admin')) {
+                            document.getElementById('librarian-name').innerText = docSnap.data().name;
+                            badge.innerText = "Verified Librarian";
+                            badge.className = "text-xs font-bold px-3 py-1 rounded-full bg-green-100 text-green-600";
+                            enforceProtection(true);
+                        } else {
+                            console.warn("User is not a librarian. Redirecting...");
+                            enforceProtection(false);
+                        }
+                    } catch (e) {
+                        console.error("Firestore Error:", e);
+                        badge.innerText = "Error Loading Profile";
+                        enforceProtection(false);
+                    }
+                } else {
+                    enforceProtection(false);
+                }
+            });
+        } catch (error) {
+            console.warn("Firebase skipped. Bypassing protection for demonstration.");
+            setTimeout(() => enforceProtection(true), 1000); 
+        }
+
+        function enforceProtection(isAllowed) {
+            if (!isAllowed) {
+                alert("تم الرفض: هذه اللوحة مخصصة لأمناء المكتبة فقط.");
+                safeRedirect('auth.html?tab=login');
+            } else {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.classList.add('hidden'), 300);
+            }
+        }
+
+        window.logout = () => {
+            if(auth) signOut(auth).then(() => safeRedirect('auth.html')).catch(() => safeRedirect('index.html'));
+            else safeRedirect('auth.html');
+        };
+
+        // ====== 2. View Switching ======
+        window.switchTab = (tabId) => {
+            document.querySelectorAll('.view-section').forEach(v => v.classList.add('hidden'));
+            document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+            
+            document.getElementById('view-' + tabId).classList.remove('hidden');
+            document.getElementById('tab-' + tabId).classList.add('active');
+            
+            const titles = { 'dashboard': 'لوحة المتابعة اليومية', 'borrows': 'عمليات الاستعارة النشطة', 'reservations': 'إدارة الحجوزات' };
+            document.getElementById('page-title').innerText = titles[tabId];
+        };
+
+        // ====== 3. UI Helpers ======
+        window.showToast = (message, type = 'success') => {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-green-500' : 'bg-red-500';
+            const icon = type === 'success' ? 'fa-check-circle' : 'fa-circle-xmark';
+            toast.className = `flex items-center gap-3 px-6 py-4 rounded-xl shadow-xl text-white font-bold text-sm ${bgColor} toast-animate`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-lg"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-100%)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        };
+
+        // ====== 4. Mock Data & Operations ======
+        
+        // --- Borrows Logic ---
+        let mockBorrows = [
+            { id: 'BRW-1001', user: 'محمد أحمد', book: 'يوتوبيا', date: 'تأكيد الخروج اليوم', status: 'قيد الانتظار', sClass: 'text-orange-600 bg-orange-50' },
+            { id: 'BRW-1002', user: 'سارة إبراهيم', book: 'إرث القراءة', date: 'متبقي 3 أيام للإرجاع', status: 'مستعار', sClass: 'text-blue-600 bg-blue-50' },
+            { id: 'BRW-1003', user: 'كريم حسن', book: 'أساسيات بايثون', date: 'تأخير (يومين)', status: 'مستعار (تأخير)', sClass: 'text-red-600 bg-red-50' }
+        ];
+
+        const renderBorrows = () => {
+            const tbody = document.getElementById('borrows-table-body');
+            tbody.innerHTML = mockBorrows.map(b => {
+                let actionBtn = '';
+                if (b.status === 'قيد الانتظار') {
+                    actionBtn = `<button onclick="confirmBorrow('${b.id}')" class="px-4 py-2 bg-blue-500 text-white font-bold rounded-lg text-xs hover:bg-blue-600 transition shadow-sm">تأكيد التسليم <i class="fa-solid fa-arrow-right-from-bracket mr-1"></i></button>`;
+                } else if (b.status.includes('مستعار')) {
+                    actionBtn = `<button onclick="confirmReturn('${b.id}')" class="px-4 py-2 bg-green-500 text-white font-bold rounded-lg text-xs hover:bg-green-600 transition shadow-sm">تأكيد الإرجاع <i class="fa-solid fa-rotate-left mr-1"></i></button>`;
+                }
+
+                return `
+                <tr class="hover:bg-gray-50 transition">
+                    <td class="px-6 py-4 font-bold text-gray-900">${b.id}</td>
+                    <td class="px-6 py-4 font-bold text-deeppink">${b.user}</td>
+                    <td class="px-6 py-4 font-bold text-gray-700">${b.book}</td>
+                    <td class="px-6 py-4 text-xs font-semibold">${b.date}</td>
+                    <td class="px-6 py-4"><span class="px-3 py-1 rounded-full font-bold text-xs ${b.sClass}">${b.status}</span></td>
+                    <td class="px-6 py-4 text-center">${actionBtn}</td>
+                </tr>
+            `}).join('');
+            
+            // تحديث الإحصائيات في الصفحة الرئيسية
+            document.getElementById('stat-pending').innerText = mockBorrows.filter(b => b.status === 'قيد الانتظار').length;
+            document.getElementById('stat-active').innerText = mockBorrows.filter(b => b.status.includes('مستعار')).length;
+        };
+
+        window.confirmBorrow = (id) => {
+            const index = mockBorrows.findIndex(b => b.id === id);
+            if (index !== -1) {
+                mockBorrows[index].status = 'مستعار';
+                mockBorrows[index].sClass = 'text-blue-600 bg-blue-50';
+                mockBorrows[index].date = 'متبقي 14 يوم للإرجاع';
+                renderBorrows();
+                showToast(`تم تأكيد خروج الكتاب وتسليمه للعضو بنجاح`, 'success');
+            }
+        };
+
+        window.confirmReturn = (id) => {
+            mockBorrows = mockBorrows.filter(b => b.id !== id);
+            renderBorrows();
+            showToast(`تم إرجاع الكتاب للمكتبة وتحديث حالة العضو`, 'success');
+        };
+
+        // --- Reservations Logic ---
+        let mockReservations = [
+            { id: 'RSV-501', user: 'علي محمود', book: 'الخيميائي', date: 'منذ يومين', status: 'الكتاب متاح الآن', sClass: 'text-green-600 bg-green-50' },
+            { id: 'RSV-502', user: 'منى حسين', book: 'تاريخ موجز الزمان', date: 'منذ أسبوع', status: 'في قائمة الانتظار', sClass: 'text-purple-600 bg-purple-50' }
+        ];
+
+        const renderReservations = () => {
+            const tbody = document.getElementById('reservations-table-body');
+            tbody.innerHTML = mockReservations.map(r => {
+                let actionBtn = '';
+                if (r.status === 'الكتاب متاح الآن') {
+                    actionBtn = `<button onclick="notifyUser('${r.id}')" class="px-4 py-2 bg-gold text-white font-bold rounded-lg text-xs hover:bg-yellow-500 transition shadow-sm"><i class="fa-solid fa-bell ml-1"></i> إرسال إشعار</button>`;
+                } else if (r.status.includes('تم الإشعار')) {
+                    actionBtn = `<button onclick="cancelReservation('${r.id}')" class="px-4 py-2 bg-red-100 text-red-600 font-bold rounded-lg text-xs hover:bg-red-200 transition shadow-sm">إلغاء (انقضاء المهلة)</button>`;
+                } else {
+                    actionBtn = `<span class="text-xs text-gray-400">لا يوجد إجراء حالي</span>`;
+                }
+
+                return `
+                <tr class="hover:bg-gray-50 transition">
+                    <td class="px-6 py-4 font-bold text-gray-900">${r.id}</td>
+                    <td class="px-6 py-4 font-bold text-deeppink">${r.user}</td>
+                    <td class="px-6 py-4 font-bold text-gray-700">${r.book}</td>
+                    <td class="px-6 py-4 text-xs">${r.date}</td>
+                    <td class="px-6 py-4"><span class="px-3 py-1 rounded-full font-bold text-xs ${r.sClass}">${r.status}</span></td>
+                    <td class="px-6 py-4 text-center">${actionBtn}</td>
+                </tr>
+            `}).join('');
+            
+            document.getElementById('stat-reserved').innerText = mockReservations.length;
+        };
+
+        window.notifyUser = (id) => {
+            const index = mockReservations.findIndex(r => r.id === id);
+            if (index !== -1) {
+                mockReservations[index].status = 'تم الإشعار (مهلة 48 ساعة)';
+                mockReservations[index].sClass = 'text-orange-600 bg-orange-50';
+                renderReservations();
+                showToast(`تم إرسال إشعار للعضو للقدوم واستلام الكتاب`, 'success');
+            }
+        };
+
+        window.cancelReservation = (id) => {
+            mockReservations = mockReservations.filter(r => r.id !== id);
+            renderReservations();
+            showToast(`تم إلغاء الحجز بسبب انقضاء مهلة الـ 48 ساعة`, 'success');
+        };
+
+        // Initialize UI
+        renderBorrows();
+        renderReservations();
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - Book Nest</title>
+    
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deeppink: '#8A4F66', /* Elegant Mauve / Deep Rose */
+                        softpink: '#FDF7F8', /* Very light aesthetic pink background */
+                        gold: '#D4AF37',
+                        lightgold: '#F0D999',
+                        textdark: '#3B2830', /* Warm dark gray/brown for text */
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FDF7F8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(138, 79, 102, 0.1);
+        }
+        .premium-shadow {
+            box-shadow: 0 10px 40px -10px rgba(138, 79, 102, 0.08);
+        }
+        .auth-bg {
+            background-image: url('https://images.unsplash.com/photo-1456324504439-367cee3b3c32?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        
+        /* Toast Animation */
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .toast-animate {
+            animation: slideIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="font-sans text-textdark antialiased selection:bg-gold selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="glass-nav sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-3 cursor-pointer">
+                <img src="1222250.png" alt="Book Nest Icon" class="h-16 md:h-20 w-auto object-contain">
+                <div class="text-2xl font-bold tracking-widest text-[#172c42] flex items-center">
+                    BOOK<span class="text-gold text-xl mx-1.5" style="line-height: 1;">✦</span>NEST
+                </div>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-10 space-x-reverse items-center font-medium text-sm text-textdark">
+                <a href="index.html" class="hover:text-deeppink transition">الرئيسية</a>
+                <a href="services.html" class="hover:text-deeppink transition">خدماتنا</a>
+                <a href="top-books.html" class="hover:text-deeppink transition">الأكثر قراءة</a>
+                <a href="system-roles.html" class="hover:text-deeppink transition">نظام الإدارة</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Auth Section -->
+    <main class="flex-grow flex items-center justify-center relative py-12">
+        <div class="absolute inset-0 z-0 auth-bg opacity-20"></div>
+        <div class="absolute inset-0 z-0 bg-gradient-to-br from-softpink/90 to-deeppink/10"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 flex justify-center">
+            <div class="glass-card w-full max-w-md rounded-[2.5rem] premium-shadow border border-white/50 p-8 md:p-10">
+                
+                <!-- Toggle Tabs -->
+                <div class="flex bg-pink-50 rounded-full p-1 mb-8 relative">
+                    <div id="tab-indicator" class="absolute w-1/2 h-[calc(100%-8px)] top-1 left-1 bg-white rounded-full premium-shadow transition-all duration-300"></div>
+                    <button id="btn-login-tab" class="w-1/2 py-3 text-sm font-bold text-gray-500 z-10 transition-colors">تسجيل الدخول</button>
+                    <button id="btn-register-tab" class="w-1/2 py-3 text-sm font-bold text-deeppink z-10 transition-colors">عضوية جديدة</button>
+                </div>
+
+                <!-- Login Form (Hidden by default now) -->
+                <form id="login-form" class="space-y-5 hidden">
+                    <div class="text-center mb-6">
+                        <h2 class="text-2xl font-bold text-textdark">مرحباً بعودتك!</h2>
+                        <p class="text-sm text-gray-500 mt-2">قم بتسجيل الدخول للوصول إلى حسابك</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">البريد الإلكتروني</label>
+                        <div class="relative">
+                            <i class="fa-regular fa-envelope absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="email" id="login-email" required placeholder="example@email.com" class="w-full pl-4 pr-11 py-3.5 rounded-2xl bg-gray-50 border border-gray-200 text-sm outline-none focus:border-deeppink focus:ring-1 focus:ring-deeppink transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">كلمة المرور</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-lock absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="password" id="login-password" required placeholder="••••••••" class="w-full pl-4 pr-11 py-3.5 rounded-2xl bg-gray-50 border border-gray-200 text-sm outline-none focus:border-deeppink focus:ring-1 focus:ring-deeppink transition">
+                        </div>
+                        <div class="flex justify-end mt-2">
+                            <a href="#" class="text-xs font-semibold text-deeppink hover:text-gold transition">نسيت كلمة المرور؟</a>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btn-login-submit" class="w-full bg-deeppink text-white hover:bg-[#723f53] font-bold py-4 rounded-2xl transition-all shadow-lg shadow-pink-900/20 mt-4 flex justify-center items-center gap-2">
+                        <span>دخول</span>
+                        <i class="fa-solid fa-arrow-right-to-bracket text-sm"></i>
+                    </button>
+                </form>
+
+                <!-- Register Form (Visible by default now) -->
+                <form id="register-form" class="space-y-5">
+                    <div class="text-center mb-6">
+                        <h2 class="text-2xl font-bold text-textdark">انضم إلى مجتمعنا</h2>
+                        <p class="text-sm text-gray-500 mt-2">أنشئ حسابك وابدأ رحلتك المعرفية</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">الاسم الكامل</label>
+                        <div class="relative">
+                            <i class="fa-regular fa-user absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" id="reg-name" required placeholder="الاسم ثلاثي" class="w-full pl-4 pr-11 py-3 rounded-2xl bg-gray-50 border border-gray-200 text-sm outline-none focus:border-deeppink focus:ring-1 focus:ring-deeppink transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">البريد الإلكتروني</label>
+                        <div class="relative">
+                            <i class="fa-regular fa-envelope absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="email" id="reg-email" required placeholder="example@email.com" class="w-full pl-4 pr-11 py-3 rounded-2xl bg-gray-50 border border-gray-200 text-sm outline-none focus:border-deeppink focus:ring-1 focus:ring-deeppink transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">كلمة المرور</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-lock absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="password" id="reg-password" required minlength="6" placeholder="6 أحرف على الأقل" class="w-full pl-4 pr-11 py-3 rounded-2xl bg-gray-50 border border-gray-200 text-sm outline-none focus:border-deeppink focus:ring-1 focus:ring-deeppink transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">صلاحية الحساب (الرتبة)</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-user-shield absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 z-10"></i>
+                            <select id="reg-role" class="w-full pl-4 pr-11 py-3 rounded-2xl bg-gray-50 border border-gray-200 text-sm font-bold text-deeppink outline-none focus:border-gold focus:ring-1 focus:ring-gold transition appearance-none relative cursor-pointer">
+                                <option value="member">عضو (طالب/زائر)</option>
+                                <option value="librarian">أمين مكتبة (موظف)</option>
+                                <option value="admin">مدير النظام (Admin)</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none text-xs"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btn-register-submit" class="w-full bg-gold text-white hover:bg-yellow-500 font-bold py-4 rounded-2xl transition-all shadow-lg shadow-gold/30 mt-4 flex justify-center items-center gap-2">
+                        <span>إنشاء حساب</span>
+                        <i class="fa-solid fa-user-plus text-sm"></i>
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-3"></div>
+
+    <!-- Firebase Logic & Scripts -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Firebase Setup
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'book-nest-demo';
+        
+        let app, auth, db, currentUser = null;
+
+        try {
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+
+            // Mandatory Auth Init Rule
+            const initAuth = async () => {
+                try {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                } catch (error) {
+                    console.error("Auth Init Error:", error);
+                }
+            };
+            
+            initAuth();
+
+            onAuthStateChanged(auth, (user) => {
+                currentUser = user;
+            });
+
+        } catch (error) {
+            console.error("Firebase init skipped (Environment context).", error);
+        }
+
+        // --- UI Logic (Tabs Switching) ---
+        const loginTabBtn = document.getElementById('btn-login-tab');
+        const registerTabBtn = document.getElementById('btn-register-tab');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const tabIndicator = document.getElementById('tab-indicator');
+
+        loginTabBtn.addEventListener('click', () => {
+            loginForm.classList.remove('hidden');
+            registerForm.classList.add('hidden');
+            tabIndicator.style.right = '4px'; // Switch to right (RTL)
+            tabIndicator.style.left = 'auto';
+            loginTabBtn.classList.add('text-deeppink');
+            loginTabBtn.classList.remove('text-gray-500');
+            registerTabBtn.classList.add('text-gray-500');
+            registerTabBtn.classList.remove('text-deeppink');
+        });
+
+        registerTabBtn.addEventListener('click', () => {
+            registerForm.classList.remove('hidden');
+            loginForm.classList.add('hidden');
+            tabIndicator.style.left = '4px'; // Switch to left (RTL)
+            tabIndicator.style.right = 'auto';
+            registerTabBtn.classList.add('text-deeppink');
+            registerTabBtn.classList.remove('text-gray-500');
+            loginTabBtn.classList.add('text-gray-500');
+            loginTabBtn.classList.remove('text-deeppink');
+        });
+
+        // --- Handle URL Parameters for Tabs ---
+        // إذا كان الرابط يحتوي على tab=login، قم بفتح نافذة تسجيل الدخول (لأن الافتراضي أصبح العضوية الجديدة)
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParamsAuth = new URLSearchParams(window.location.search);
+            if (urlParamsAuth.get('tab') === 'login') {
+                loginTabBtn.click();
+            }
+        });
+
+        // --- Toast Notification Function ---
+        const showToast = (message, type = 'success') => {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const bgColor = type === 'success' ? 'bg-green-500' : 'bg-red-500';
+            const icon = type === 'success' ? 'fa-check-circle' : 'fa-circle-xmark';
+
+            toast.className = `flex items-center gap-3 px-6 py-4 rounded-xl shadow-xl text-white font-bold text-sm ${bgColor} toast-animate`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-lg"></i> <span>${message}</span>`;
+            
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-100%)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        };
+
+        // --- Database Logic (Register & Login) ---
+
+        // ترجمة الصلاحيات للعرض
+        const roleNames = {
+            'member': 'عضو',
+            'librarian': 'أمين مكتبة',
+            'admin': 'مدير النظام'
+        };
+
+        // 1. تسجيل حساب جديد (Register)
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!currentUser || !db) {
+                showToast('خطأ في الاتصال بالخادم، يرجى الانتظار', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('btn-register-submit');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري التسجيل...';
+            btn.disabled = true;
+
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value; // محاكاة فقط
+            const role = document.getElementById('reg-role').value;
+
+            try {
+                // حفظ البيانات فعلياً في قاعدة البيانات الخاصة بالمستخدم
+                const userRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'account', 'profile');
+                await setDoc(userRef, {
+                    name: name,
+                    email: email,
+                    password: password, // في التطبيقات الحقيقية لا يتم تخزينها هكذا، هذه للمحاكاة الوظيفية فقط
+                    role: role,
+                    roleNameAr: roleNames[role],
+                    createdAt: new Date().toISOString()
+                });
+
+                showToast(`تم إنشاء حسابك بنجاح كـ (${roleNames[role]})`, 'success');
+                
+                // تحويل لصفحة أخرى بعد ثانيتين
+                setTimeout(() => {
+                    window.location.href = 'index.html'; 
+                }, 2000);
+
+            } catch (error) {
+                console.error(error);
+                showToast('حدث خطأ أثناء حفظ البيانات', 'error');
+                btn.innerHTML = '<span>إنشاء حساب</span><i class="fa-solid fa-user-plus text-sm"></i>';
+                btn.disabled = false;
+            }
+        });
+
+        // 2. تسجيل الدخول (Login)
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!currentUser || !db) {
+                showToast('خطأ في الاتصال بالخادم', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('btn-login-submit');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري التحقق...';
+            btn.disabled = true;
+
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            try {
+                // جلب بيانات الحساب من قاعدة البيانات
+                const userRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'account', 'profile');
+                const docSnap = await getDoc(userRef);
+
+                if (docSnap.exists()) {
+                    const userData = docSnap.data();
+                    
+                    // التحقق من صحة البيانات (محاكاة وظيفية)
+                    if (userData.email === email && userData.password === password) {
+                        showToast(`مرحباً بعودتك أستاذ/ة ${userData.name}`, 'success');
+                        
+                        setTimeout(() => {
+                            window.location.href = 'index.html';
+                        }, 2000);
+                    } else {
+                        showToast('البريد الإلكتروني أو كلمة المرور غير صحيحة', 'error');
+                    }
+                } else {
+                    showToast('هذا الحساب غير موجود لدينا، قم بإنشاء حساب جديد', 'error');
+                }
+            } catch (error) {
+                console.error(error);
+                showToast('حدث خطأ أثناء الاتصال بقاعدة البيانات', 'error');
+            } finally {
+                btn.innerHTML = '<span>دخول</span><i class="fa-solid fa-arrow-right-to-bracket text-sm"></i>';
+                btn.disabled = false;
+            }
+        });
+
+    </script>
+</body>
+</html>

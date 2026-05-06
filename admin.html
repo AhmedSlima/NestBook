@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم المدير - Book Nest</title>
+    
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deeppink: '#8A4F66', 
+                        softpink: '#FDF7F8', 
+                        gold: '#D4AF37',
+                        textdark: '#3B2830',
+                        adminbg: '#f8f9fa'
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #f8f9fa; }
+        .sidebar-link.active {
+            background-color: rgba(138, 79, 102, 0.1);
+            color: #8A4F66;
+            border-right: 4px solid #8A4F66;
+            font-weight: bold;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body class="font-sans text-textdark antialiased h-screen flex overflow-hidden selection:bg-gold selection:text-white">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white shadow-xl border-l border-gray-100 flex flex-col z-20 hidden md:flex shrink-0">
+        <div class="h-20 flex items-center justify-center border-b border-gray-50 px-6">
+            <div class="flex items-center gap-2">
+                <img src="1222250.png" alt="Book Nest Icon" class="h-10 md:h-12 w-auto object-contain">
+                <div class="text-xl font-bold tracking-widest text-[#172c42]">
+                    BOOK<span class="text-gold mx-1">✦</span>NEST
+                </div>
+            </div>
+        </div>
+
+        <div class="p-6 border-b border-gray-50 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-deeppink text-white flex items-center justify-center text-xl shadow-md">
+                <i class="fa-solid fa-user-tie"></i>
+            </div>
+            <div>
+                <p id="admin-name" class="font-bold text-sm text-textdark truncate">مدير النظام</p>
+                <p class="text-xs text-gray-400">Admin</p>
+            </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex-1 py-4 space-y-1 overflow-y-auto">
+            <a href="#" onclick="switchTab('dashboard')" id="tab-dashboard" class="sidebar-link active flex items-center gap-3 px-6 py-3 text-gray-500 hover:bg-gray-50 transition">
+                <i class="fa-solid fa-chart-pie w-5"></i>
+                <span>الرئيسية (الإحصائيات)</span>
+            </a>
+            <a href="#" onclick="switchTab('books')" id="tab-books" class="sidebar-link flex items-center gap-3 px-6 py-3 text-gray-500 hover:bg-gray-50 transition">
+                <i class="fa-solid fa-book w-5"></i>
+                <span>إدارة الكتب</span>
+            </a>
+            <a href="#" onclick="switchTab('users')" id="tab-users" class="sidebar-link flex items-center gap-3 px-6 py-3 text-gray-500 hover:bg-gray-50 transition">
+                <i class="fa-solid fa-users-gear w-5"></i>
+                <span>إدارة المستخدمين</span>
+            </a>
+            <a href="#" onclick="switchTab('reports')" id="tab-reports" class="sidebar-link flex items-center gap-3 px-6 py-3 text-gray-500 hover:bg-gray-50 transition">
+                <i class="fa-solid fa-file-invoice-dollar w-5"></i>
+                <span>التقارير المالية</span>
+            </a>
+            <a href="#" onclick="switchTab('settings')" id="tab-settings" class="sidebar-link flex items-center gap-3 px-6 py-3 text-gray-500 hover:bg-gray-50 transition">
+                <i class="fa-solid fa-sliders w-5"></i>
+                <span>إعدادات النظام</span>
+            </a>
+        </nav>
+
+        <!-- Logout -->
+        <div class="p-4 border-t border-gray-50">
+            <button onclick="logout()" class="flex items-center gap-3 px-4 py-2 w-full text-red-500 hover:bg-red-50 rounded-xl transition font-bold text-sm">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>تسجيل الخروج</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col h-screen overflow-hidden bg-adminbg">
+        
+        <!-- Topbar -->
+        <header class="h-20 bg-white/80 backdrop-blur border-b border-gray-100 flex items-center justify-between px-8 z-10 shrink-0">
+            <div class="flex items-center gap-4">
+                <button class="md:hidden text-gray-500 hover:text-deeppink text-xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h2 id="page-title" class="text-xl font-bold text-deeppink">لوحة التحكم</h2>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <button class="w-10 h-10 rounded-full bg-gray-50 text-gray-500 hover:text-deeppink flex items-center justify-center relative transition">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
+                </button>
+                <a href="index.html" target="_blank" class="text-sm font-bold text-gold hover:text-yellow-600 transition flex items-center gap-2">
+                    عرض الموقع <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+            </div>
+        </header>
+
+        <!-- Scrollable Views -->
+        <main class="flex-1 overflow-y-auto p-8 relative">
+            
+            <!-- Loader Overlay (يظهر أثناء فحص الصلاحيات) -->
+            <div id="auth-loader" class="absolute inset-0 bg-white z-50 flex flex-col items-center justify-center">
+                <i class="fa-solid fa-circle-notch fa-spin text-4xl text-deeppink mb-4"></i>
+                <p class="text-gray-500 font-bold">جاري التحقق من الصلاحيات...</p>
+            </div>
+
+            <!-- ================= VIEW: Dashboard (الإحصائيات) ================= -->
+            <div id="view-dashboard" class="view-section space-y-8">
+                
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-400 font-bold mb-1">إجمالي الكتب</p>
+                            <h3 class="text-3xl font-extrabold text-textdark">1,245</h3>
+                        </div>
+                        <div class="w-14 h-14 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-400 font-bold mb-1">المستخدمين</p>
+                            <h3 class="text-3xl font-extrabold text-textdark">8,430</h3>
+                        </div>
+                        <div class="w-14 h-14 rounded-full bg-purple-50 text-purple-500 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-400 font-bold mb-1">استعارات نشطة</p>
+                            <h3 class="text-3xl font-extrabold text-textdark">312</h3>
+                        </div>
+                        <div class="w-14 h-14 rounded-full bg-orange-50 text-orange-500 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-hand-holding-hand"></i>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-400 font-bold mb-1">إجمالي الغرامات</p>
+                            <h3 class="text-3xl font-extrabold text-red-500">4,500 <span class="text-sm">ج.م</span></h3>
+                        </div>
+                        <div class="w-14 h-14 rounded-full bg-red-50 text-red-500 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-money-bill-wave"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity & Quick Actions -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Recent Activity -->
+                    <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                        <h3 class="text-lg font-bold text-textdark mb-4 border-b border-gray-50 pb-2">أحدث النشاطات (سجل النظام)</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4 text-sm">
+                                <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                                <span class="font-bold text-gray-700 w-20">10:45 ص</span>
+                                <p class="text-gray-500 flex-1">قام <strong>أحمد محمود</strong> (عضو) باستعارة كتاب "يوتوبيا".</p>
+                            </div>
+                            <div class="flex items-center gap-4 text-sm">
+                                <div class="w-2 h-2 rounded-full bg-blue-500"></div>
+                                <span class="font-bold text-gray-700 w-20">09:30 ص</span>
+                                <p class="text-gray-500 flex-1">قام أمين المكتبة <strong>سارة علي</strong> بإضافة كتاب جديد "الخيميائي".</p>
+                            </div>
+                            <div class="flex items-center gap-4 text-sm">
+                                <div class="w-2 h-2 rounded-full bg-red-500"></div>
+                                <span class="font-bold text-gray-700 w-20">أمس</span>
+                                <p class="text-gray-500 flex-1">تم توقيع غرامة تأخير على العضو <strong>كريم حسن</strong> بقيمة 15 ج.م.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Status -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                        <h3 class="text-lg font-bold text-textdark mb-4 border-b border-gray-50 pb-2">حالة النظام</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-500">مساحة التخزين السحابي</span>
+                                    <span class="font-bold text-deeppink">45%</span>
+                                </div>
+                                <div class="w-full bg-gray-100 rounded-full h-2">
+                                    <div class="bg-deeppink h-2 rounded-full" style="width: 45%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-500">استقرار قاعدة البيانات</span>
+                                    <span class="font-bold text-green-500">100%</span>
+                                </div>
+                                <div class="w-full bg-gray-100 rounded-full h-2">
+                                    <div class="bg-green-500 h-2 rounded-full" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= VIEW: Books Management ================= -->
+            <div id="view-books" class="view-section hidden space-y-6">
+                
+                <div class="flex justify-between items-center bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="relative w-64">
+                        <i class="fa-solid fa-search absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" placeholder="بحث في الكتب..." class="w-full pl-4 pr-10 py-2.5 rounded-xl bg-gray-50 border-none text-sm outline-none focus:ring-1 focus:ring-deeppink">
+                    </div>
+                    <button onclick="openModal('add-book-modal')" class="bg-deeppink text-white font-bold py-2.5 px-6 rounded-xl hover:bg-[#723f53] transition shadow-md flex items-center gap-2 text-sm">
+                        <i class="fa-solid fa-plus"></i> إضافة كتاب
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right text-gray-500">
+                            <thead class="text-xs text-gray-700 uppercase bg-pink-50 border-b border-pink-100">
+                                <tr>
+                                    <th scope="col" class="px-6 py-4">رقم الكتاب (ID)</th>
+                                    <th scope="col" class="px-6 py-4">العنوان</th>
+                                    <th scope="col" class="px-6 py-4">المؤلف</th>
+                                    <th scope="col" class="px-6 py-4">التصنيف</th>
+                                    <th scope="col" class="px-6 py-4">الحالة</th>
+                                    <th scope="col" class="px-6 py-4 text-center">إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="books-table-body" class="divide-y divide-gray-100">
+                                <!-- Books inserted via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= VIEW: Users Management ================= -->
+            <div id="view-users" class="view-section hidden space-y-6">
+                
+                <div class="flex justify-between items-center bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex gap-2">
+                        <select class="bg-gray-50 border-none text-gray-600 text-sm rounded-xl outline-none focus:ring-1 focus:ring-deeppink py-2.5 px-4 font-bold">
+                            <option value="all">كل الرتب</option>
+                            <option value="member">أعضاء</option>
+                            <option value="librarian">أمناء مكتبة</option>
+                        </select>
+                    </div>
+                    <button onclick="openModal('add-user-modal')" class="bg-gold text-white font-bold py-2.5 px-6 rounded-xl hover:bg-yellow-500 transition shadow-md flex items-center gap-2 text-sm">
+                        <i class="fa-solid fa-user-plus"></i> إضافة مستخدم/موظف
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right text-gray-500">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-50 border-b border-gray-100">
+                                <tr>
+                                    <th scope="col" class="px-6 py-4">الاسم</th>
+                                    <th scope="col" class="px-6 py-4">البريد الإلكتروني</th>
+                                    <th scope="col" class="px-6 py-4">الرتبة</th>
+                                    <th scope="col" class="px-6 py-4">حالة الحساب</th>
+                                    <th scope="col" class="px-6 py-4 text-center">إجراءات (صلاحيات المدير)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body" class="divide-y divide-gray-100">
+                                <!-- Users inserted via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Placeholder Views for Reports and Settings -->
+            <div id="view-reports" class="view-section hidden flex flex-col items-center justify-center h-64 text-gray-400">
+                <i class="fa-solid fa-chart-line text-6xl mb-4 opacity-50"></i>
+                <h2 class="text-xl font-bold">نظام التقارير المتقدم قيد التطوير</h2>
+            </div>
+            <div id="view-settings" class="view-section hidden flex flex-col items-center justify-center h-64 text-gray-400">
+                <i class="fa-solid fa-gears text-6xl mb-4 opacity-50"></i>
+                <h2 class="text-xl font-bold">إعدادات النظام قيد التطوير</h2>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- Add Book Modal -->
+    <div id="add-book-modal" class="fixed inset-0 modal-overlay z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden transform scale-95 transition-transform duration-300">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-pink-50/50">
+                <h3 class="font-bold text-lg text-deeppink"><i class="fa-solid fa-plus-circle ml-2"></i> إضافة كتاب جديد</h3>
+                <button onclick="closeModal('add-book-modal')" class="text-gray-400 hover:text-red-500"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <form id="form-add-book" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">عنوان الكتاب</label>
+                    <input type="text" id="book-title" required class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm outline-none focus:border-deeppink">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">المؤلف</label>
+                    <input type="text" id="book-author" required class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm outline-none focus:border-deeppink">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">التصنيف</label>
+                    <select id="book-category" class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm outline-none focus:border-deeppink">
+                        <option>رواية</option>
+                        <option>تطوير الذات</option>
+                        <option>تاريخ</option>
+                        <option>علوم</option>
+                        <option>برمجة</option>
+                    </select>
+                </div>
+                <div class="pt-4 flex gap-3">
+                    <button type="submit" class="flex-1 bg-deeppink text-white font-bold py-3 rounded-xl hover:bg-[#723f53] transition">حفظ الكتاب</button>
+                    <button type="button" onclick="closeModal('add-book-modal')" class="flex-1 bg-gray-100 text-gray-600 font-bold py-3 rounded-xl hover:bg-gray-200 transition">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div id="add-user-modal" class="fixed inset-0 modal-overlay z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden transform scale-95 transition-transform duration-300">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+                <h3 class="font-bold text-lg text-textdark"><i class="fa-solid fa-user-plus ml-2"></i> إنشاء حساب مستخدم/موظف</h3>
+                <button onclick="closeModal('add-user-modal')" class="text-gray-400 hover:text-red-500"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <form id="form-add-user" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">الاسم</label>
+                    <input type="text" required class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm outline-none focus:border-gold">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">البريد الإلكتروني</label>
+                    <input type="email" required class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm outline-none focus:border-gold">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">الرتبة (الصلاحية)</label>
+                    <select required class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm font-bold outline-none focus:border-gold">
+                        <option value="librarian">أمين مكتبة (Librarian)</option>
+                        <option value="member">عضو عادي (Member)</option>
+                        <option value="admin">مدير نظام (Admin)</option>
+                    </select>
+                </div>
+                <div class="pt-4 flex gap-3">
+                    <button type="submit" class="flex-1 bg-gold text-white font-bold py-3 rounded-xl hover:bg-yellow-500 transition">إنشاء حساب</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-3"></div>
+
+    <!-- Firebase Auth Protection Logic & Dashboard Scripts -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'book-nest-demo';
+        
+        let app, auth, db;
+        const loader = document.getElementById('auth-loader');
+
+        // ====== 1. Auth & Roles Protection Logic ======
+        try {
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+
+            const initAuth = async () => {
+                try {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                } catch (error) {
+                    console.error("Auth Error:", error);
+                    enforceProtection(false);
+                }
+            };
+            initAuth();
+
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    // Check if this user is actually an ADMIN in Firestore
+                    try {
+                        const userRef = doc(db, 'artifacts', appId, 'users', user.uid, 'account', 'profile');
+                        const docSnap = await getDoc(userRef);
+                        
+                        if (docSnap.exists() && docSnap.data().role === 'admin') {
+                            document.getElementById('admin-name').innerText = docSnap.data().name;
+                            enforceProtection(true); // Allow access
+                        } else {
+                            enforceProtection(false); // Reject access (Not an admin)
+                        }
+                    } catch (e) {
+                        enforceProtection(false);
+                    }
+                } else {
+                    enforceProtection(false); // No user logged in
+                }
+            });
+        } catch (error) {
+            // محاكاة (Fallback) في حالة عدم تفعيل الفايربيز للتمكن من رؤية التصميم
+            console.warn("Firebase skipped. Bypassing protection for demonstration.");
+            setTimeout(() => enforceProtection(true), 1000); 
+        }
+
+        function enforceProtection(isAllowed) {
+            if (!isAllowed) {
+                // إذا لم يكن مديراً، يتم طرده لصفحة تسجيل الدخول
+                alert("تم الرفض: هذه الصفحة مخصصة لمديري النظام فقط.");
+                window.location.href = 'auth.html?tab=login';
+            } else {
+                // إخفاء الـ Loader وإظهار اللوحة
+                loader.style.opacity = '0';
+                setTimeout(() => loader.classList.add('hidden'), 300);
+            }
+        }
+
+        window.logout = async () => {
+            if(auth) await signOut(auth);
+            window.location.href = 'auth.html?tab=login';
+        };
+
+        // ====== 2. UI & Tab Switching Logic ======
+        const views = ['dashboard', 'books', 'users', 'reports', 'settings'];
+        const titles = {
+            'dashboard': 'الرئيسية (الإحصائيات)',
+            'books': 'إدارة محتوى الكتب',
+            'users': 'صلاحيات وحسابات المستخدمين',
+            'reports': 'التقارير المالية والتشغيلية',
+            'settings': 'إعدادات النظام'
+        };
+
+        window.switchTab = (tabId) => {
+            views.forEach(v => {
+                document.getElementById('view-' + v).classList.add('hidden');
+                document.getElementById('tab-' + v).classList.remove('active');
+            });
+            document.getElementById('view-' + tabId).classList.remove('hidden');
+            document.getElementById('tab-' + tabId).classList.add('active');
+            document.getElementById('page-title').innerText = titles[tabId];
+        };
+
+        // ====== 3. Modals & Toast Logic ======
+        window.openModal = (id) => {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.children[0].classList.replace('scale-95', 'scale-100'), 10);
+        };
+        window.closeModal = (id) => {
+            const modal = document.getElementById(id);
+            modal.children[0].classList.replace('scale-100', 'scale-95');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        };
+
+        window.showToast = (message, type = 'success') => {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-green-500' : 'bg-red-500';
+            const icon = type === 'success' ? 'fa-check-circle' : 'fa-circle-xmark';
+            toast.className = `flex items-center gap-3 px-6 py-4 rounded-xl shadow-xl text-white font-bold text-sm ${bgColor} toast-animate`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-lg"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-100%)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        };
+
+        // ====== 4. Mock Data Generation (محاكاة قاعدة البيانات) ======
+        
+        // Books Data
+        let mockBooks = [
+            { id: 'BK-1001', title: 'إرث القراءة', author: 'أحمد خالد', cat: 'رواية', status: 'متاح', sClass: 'text-green-600 bg-green-50' },
+            { id: 'BK-1002', title: 'يوتوبيا', author: 'أحمد خالد توفيق', cat: 'رواية', status: 'مستعار', sClass: 'text-orange-600 bg-orange-50' },
+            { id: 'BK-1003', title: 'مقدمة في الخوارزميات', author: 'توماس كورمين', cat: 'برمجة', status: 'متاح', sClass: 'text-green-600 bg-green-50' },
+            { id: 'BK-1004', title: 'تاريخ موجز الزمان', author: 'ستيفن هوكينج', cat: 'علوم', status: 'مفقود', sClass: 'text-red-600 bg-red-50' }
+        ];
+
+        const renderBooks = () => {
+            const tbody = document.getElementById('books-table-body');
+            tbody.innerHTML = mockBooks.map(b => `
+                <tr class="hover:bg-gray-50 transition group">
+                    <td class="px-6 py-4 font-bold text-gray-900">${b.id}</td>
+                    <td class="px-6 py-4 font-bold text-deeppink">${b.title}</td>
+                    <td class="px-6 py-4">${b.author}</td>
+                    <td class="px-6 py-4"><span class="px-2 py-1 rounded border border-gray-200 text-xs">${b.cat}</span></td>
+                    <td class="px-6 py-4"><span class="px-3 py-1 rounded-full font-bold text-xs ${b.sClass}">${b.status}</span></td>
+                    <td class="px-6 py-4 text-center">
+                        <div class="flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition">
+                            <button onclick="showToast('جاري التعديل...')" class="w-8 h-8 rounded-full bg-blue-50 text-blue-500 hover:bg-blue-500 hover:text-white transition"><i class="fa-solid fa-pen text-xs"></i></button>
+                            <button onclick="deleteBook('${b.id}')" class="w-8 h-8 rounded-full bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition"><i class="fa-solid fa-trash text-xs"></i></button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        };
+
+        window.deleteBook = (id) => {
+            mockBooks = mockBooks.filter(b => b.id !== id);
+            renderBooks();
+            showToast('تم حذف الكتاب من النظام بنجاح!', 'success');
+        };
+
+        document.getElementById('form-add-book').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = document.getElementById('book-title').value;
+            const author = document.getElementById('book-author').value;
+            const cat = document.getElementById('book-category').value;
+            mockBooks.unshift({ id: 'BK-' + Math.floor(Math.random() * 9000 + 1000), title, author, cat, status: 'متاح', sClass: 'text-green-600 bg-green-50' });
+            renderBooks();
+            closeModal('add-book-modal');
+            e.target.reset();
+            showToast('تم إضافة الكتاب لقاعدة البيانات بنجاح!');
+        });
+
+        // Users Data
+        let mockUsers = [
+            { name: 'محمد علي', email: 'mohamed@email.com', role: 'أمين مكتبة', roleC: 'text-deeppink bg-pink-50', status: 'نشط', statC: 'text-green-500' },
+            { name: 'سارة إبراهيم', email: 'sara@email.com', role: 'عضو', roleC: 'text-gray-600 bg-gray-100', status: 'نشط', statC: 'text-green-500' },
+            { name: 'كريم حسن', email: 'karim@email.com', role: 'عضو', roleC: 'text-gray-600 bg-gray-100', status: 'محظور', statC: 'text-red-500 font-bold' }
+        ];
+
+        const renderUsers = () => {
+            const tbody = document.getElementById('users-table-body');
+            tbody.innerHTML = mockUsers.map((u, index) => `
+                <tr class="hover:bg-gray-50 transition group">
+                    <td class="px-6 py-4 font-bold text-gray-900">${u.name}</td>
+                    <td class="px-6 py-4" dir="ltr">${u.email}</td>
+                    <td class="px-6 py-4"><span class="px-3 py-1 rounded-full text-xs font-bold ${u.roleC}">${u.role}</span></td>
+                    <td class="px-6 py-4 <span class="${u.statC}">${u.status}</span></td>
+                    <td class="px-6 py-4 text-center">
+                        <div class="flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition">
+                            <button onclick="showToast('تم إيقاف الحساب')" class="px-3 py-1 rounded bg-orange-50 text-orange-500 hover:bg-orange-500 hover:text-white transition text-xs font-bold">إيقاف</button>
+                            <button onclick="deleteUser(${index})" class="px-3 py-1 rounded bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition text-xs font-bold">حذف نهائي</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        };
+
+        window.deleteUser = (index) => {
+            mockUsers.splice(index, 1);
+            renderUsers();
+            showToast('تم حذف المستخدم وصلاحياته بالكامل', 'success');
+        };
+
+        document.getElementById('form-add-user').addEventListener('submit', (e) => {
+            e.preventDefault();
+            closeModal('add-user-modal');
+            showToast('تم إرسال دعوة التسجيل للمستخدم الجديد!');
+            e.target.reset();
+        });
+
+        // Initialize tables
+        renderBooks();
+        renderUsers();
+
+    </script>
+</body>
+</html>

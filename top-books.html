@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأكثر قراءة - Book Nest</title>
+    
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deeppink: '#8A4F66', /* Elegant Mauve / Deep Rose */
+                        softpink: '#FDF7F8', /* Very light aesthetic pink background */
+                        gold: '#D4AF37',
+                        lightgold: '#F0D999',
+                        textdark: '#3B2830', /* Warm dark gray/brown for text */
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FDF7F8;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(138, 79, 102, 0.1);
+        }
+        .premium-shadow {
+            box-shadow: 0 10px 40px -10px rgba(138, 79, 102, 0.08);
+        }
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -15px rgba(212, 175, 55, 0.15);
+        }
+        .page-header-pattern {
+            background-image: url('https://images.unsplash.com/photo-1456324504439-367cee3b3c32?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDF7F8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8A4F66;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6a3c4e;
+        }
+    </style>
+</head>
+<body class="font-sans text-textdark antialiased selection:bg-gold selection:text-white">
+
+    <!-- Navbar (Glassmorphism) -->
+    <nav class="glass-nav sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <!-- استخدام صورة اللوجو المرفقة -->
+                <img src="1222250.png" alt="Book Nest Icon" class="h-20 md:h-26 w-auto object-contain">
+                <div class="text-2xl font-bold tracking-widest text-[#172c42] flex items-center">
+                    BOOK<span class="text-gold text-xl mx-1.5" style="line-height: 1;">✦</span>NEST
+                </div>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-10 space-x-reverse items-center font-medium text-sm text-textdark">
+                <a href="index.html" class="hover:text-deeppink transition">الرئيسية</a>
+                <a href="services.html" class="hover:text-deeppink transition">خدماتنا</a>
+                <a href="top-books.html" class="text-deeppink font-bold transition border-b-2 border-deeppink pb-1">الأكثر قراءة</a>
+                <a href="system-roles.html" class="hover:text-deeppink transition">نظام الإدارة</a>
+            </div>
+
+            <!-- Login/Register -->
+            <div class="hidden md:flex gap-4 items-center">
+                <a href="auth.html?tab=login" class="text-deeppink hover:text-gold font-bold transition">
+                    تسجيل الدخول
+                </a>
+                <a href="auth.html?tab=register" class="bg-deeppink text-white hover:bg-[#723f53] font-bold py-2.5 px-6 rounded-full shadow-lg shadow-pink-900/20 transition-all">
+                    عضوية جديدة
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-2xl text-deeppink">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="relative py-24 lg:py-32 overflow-hidden border-b border-pink-100">
+        <div class="absolute inset-0 z-0 page-header-pattern opacity-10"></div>
+        <div class="absolute inset-0 z-0 bg-gradient-to-b from-softpink via-softpink/95 to-softpink"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <span class="inline-block py-1 px-4 rounded-full bg-white text-gold text-sm font-bold mb-6 border border-pink-100 shadow-sm">
+                <i class="fa-solid fa-fire text-orange-500 ml-1"></i> الأكثر طلباً
+            </span>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 text-deeppink tracking-tight">
+                الكتب <span class="text-gold">الأكثر قراءة</span>
+            </h1>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-600 leading-relaxed font-light">
+                استكشف العناوين التي حازت على إعجاب مجتمع قراء Book Nest. من الروايات الخيالية إلى الكتب العلمية والبرمجية.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content: Filters & Books Grid -->
+    <section class="py-16 bg-softpink min-h-screen">
+        <div class="container mx-auto px-6 max-w-7xl">
+            
+            <!-- Filters and Search Bar -->
+            <div class="flex flex-col lg:flex-row justify-between items-center mb-12 gap-6 bg-white p-4 rounded-full premium-shadow border border-pink-50">
+                
+                <!-- Categories -->
+                <div class="flex overflow-x-auto w-full lg:w-auto pb-2 lg:pb-0 gap-2 hide-scroll">
+                    <button class="px-6 py-2 rounded-full bg-deeppink text-white font-bold shadow-md whitespace-nowrap text-sm">الكل</button>
+                    <button class="px-6 py-2 rounded-full bg-transparent text-gray-500 hover:bg-pink-50 font-semibold transition whitespace-nowrap text-sm">روايات</button>
+                    <button class="px-6 py-2 rounded-full bg-transparent text-gray-500 hover:bg-pink-50 font-semibold transition whitespace-nowrap text-sm">تطوير الذات</button>
+                    <button class="px-6 py-2 rounded-full bg-transparent text-gray-500 hover:bg-pink-50 font-semibold transition whitespace-nowrap text-sm">علوم</button>
+                    <button class="px-6 py-2 rounded-full bg-transparent text-gray-500 hover:bg-pink-50 font-semibold transition whitespace-nowrap text-sm">برمجة وتقنية</button>
+                    <button class="px-6 py-2 rounded-full bg-transparent text-gray-500 hover:bg-pink-50 font-semibold transition whitespace-nowrap text-sm">تاريخ</button>
+                </div>
+
+                <!-- Search/Sort -->
+                <div class="flex items-center gap-3 w-full lg:w-auto px-2">
+                    <div class="relative w-full lg:w-64">
+                        <i class="fa-solid fa-search absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" placeholder="ابحث في القائمة..." class="w-full pl-4 pr-10 py-2.5 rounded-full bg-gray-50 border border-gray-100 text-sm outline-none focus:border-gold focus:ring-1 focus:ring-gold transition">
+                    </div>
+                    <button class="w-10 h-10 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-500 hover:text-deeppink hover:bg-pink-50 transition shrink-0">
+                        <i class="fa-solid fa-arrow-down-a-z"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Books Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Book 1 -->
+                <div onclick="window.location.href='auth.html'" class="bg-white rounded-3xl overflow-hidden border border-gray-100 premium-shadow card-hover group p-4 cursor-pointer">
+<div class="h-64 bg-softpink rounded-2xl relative overflow-hidden flex items-center justify-center">
+    
+    <img src="يوتوبيا.jpg" alt="يوتوبيا"
+         class="h-full w-full object-cover rounded-2xl">
+
+    <span class="absolute top-4 right-4 bg-white/90 backdrop-blur text-deeppink text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+        رواية
+    </span>
+
+</div>
+                    <div class="pt-6 pb-2 px-2 text-center">
+                        <h3 class="font-bold text-textdark text-xl mb-1 truncate">يوتوبيا</h3>
+                        <p class="text-sm text-gray-400 mb-5">أحمد خالد</p>
+                        <div class="flex justify-between items-center text-sm mb-6 px-2">
+                            <span class="text-green-600 bg-green-50 px-3 py-1 rounded-full font-semibold"><i class="fa-solid fa-circle-check text-xs ml-1"></i> متاح </span>
+                            <span class="text-gray-600 font-medium"><i class="fa-solid fa-star text-gold text-xs ml-1"></i> 4.8</span>
+                        </div>
+                        <button class="w-full bg-softpink text-deeppink hover:bg-deeppink hover:text-white font-bold py-3 rounded-xl transition-colors pointer-events-none">
+                            احجز الآن
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Book 2 -->
+                <div onclick="window.location.href='auth.html'" class="bg-white rounded-3xl overflow-hidden border border-gray-100 premium-shadow card-hover group p-4 cursor-pointer">
+                    <div class="h-64 bg-softpink rounded-2xl relative overflow-hidden flex items-center justify-center">
+    
+    <img src="تاريخ موجز الزمان.jpg" alt="تاريخ موجز الزمان
+         class="h-full w-full object-cover rounded-2xl">
+
+    <span class="absolute top-4 right-4 bg-white/90 backdrop-blur text-deeppink text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+        رواية
+    </span>
+
+</div>
+                    <div class="pt-6 pb-2 px-2 text-center">
+                        <h3 class="font-bold text-textdark text-xl mb-1 truncate"> تاريخ موجز الزمان</h3>
+                        <p class="text-sm text-gray-400 mb-5">ستيفن هوكينج</p>
+                        <div class="flex justify-between items-center text-sm mb-6 px-2">
+                            <span class="text-green-600 bg-green-50 px-3 py-1 rounded-full font-semibold"><i class="fa-solid fa-circle-check text-xs ml-1"></i> متاح </span>
+                            <span class="text-gray-600 font-medium"><i class="fa-solid fa-star text-gold text-xs ml-1"></i> 4.9</span>
+                        </div>
+                        <button class="w-full bg-softpink text-deeppink hover:bg-deeppink hover:text-white font-bold py-3 rounded-xl transition-colors pointer-events-none">
+                            احجز الآن
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Book 3 -->
+                <div onclick="window.location.href='auth.html'" class="bg-white rounded-3xl overflow-hidden border border-gray-100 premium-shadow card-hover group p-4 cursor-pointer">
+                   <div class="h-64 bg-softpink rounded-2xl relative overflow-hidden flex items-center justify-center">
+    
+    <img src="العادات الذرية.jpg" alt="العادات الذرية"
+         class="h-full w-full object-cover rounded-2xl">
+
+    <span class="absolute top-4 right-4 bg-white/90 backdrop-blur text-deeppink text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+        رواية
+    </span>
+
+</div>
+                    <div class="pt-6 pb-2 px-2 text-center">
+                        <h3 class="font-bold text-textdark text-xl mb-1 truncate">العادات الذرية</h3>
+                        <p class="text-sm text-gray-400 mb-5">جيمس كلير</p>
+                        <div class="flex justify-between items-center text-sm mb-6 px-2">
+                            <span class="text-green-600 bg-green-50 px-3 py-1 rounded-full font-semibold"><i class="fa-solid fa-circle-check text-xs ml-1"></i> متاح </span>
+                            <span class="text-gray-600 font-medium"><i class="fa-solid fa-star text-gold text-xs ml-1"></i> 4.9</span>
+                        </div>
+                        <button class="w-full bg-softpink text-deeppink hover:bg-deeppink hover:text-white font-bold py-3 rounded-xl transition-colors pointer-events-none">
+                            احجز الآن
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Book 4 -->
+                <div onclick="window.location.href='auth.html'" class="bg-white rounded-3xl overflow-hidden border border-gray-100 premium-shadow card-hover group p-4 cursor-pointer">
+                    <div class="h-64 bg-softpink rounded-2xl relative overflow-hidden flex items-center justify-center">
+    
+    <img src="اساسيات البايثون.jpg" alt="اساسيات بايثون"
+         class="h-full w-full object-cover rounded-2xl">
+
+    <span class="absolute top-4 right-4 bg-white/90 backdrop-blur text-deeppink text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+        رواية
+    </span>
+
+</div>
+                    <div class="pt-6 pb-2 px-2 text-center">
+                        <h3 class="font-bold text-textdark text-xl mb-1 truncate">أساسيات بايثون</h3>
+                        <p class="text-sm text-gray-400 mb-5">د. محمد علي</p>
+                        <div class="flex justify-between items-center text-sm mb-6 px-2">
+                            <span class="text-green-600 bg-green-50 px-3 py-1 rounded-full font-semibold"><i class="fa-solid fa-circle-check text-xs ml-1"></i> متاح </span>
+                            <span class="text-gray-600 font-medium"><i class="fa-solid fa-star text-gold text-xs ml-1"></i> 4.7</span>
+                        </div>
+                        <button class="w-full bg-softpink text-deeppink hover:bg-deeppink hover:text-white font-bold py-3 rounded-xl transition-colors pointer-events-none">
+                            احجز الآن
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Book 5 -->
+                <div onclick="window.location.href='auth.html'" class="bg-white rounded-3xl overflow-hidden border border-gray-100 premium-shadow card-hover group p-4 cursor-pointer">
+                    <div class="h-64 bg-softpink rounded-2xl relative overflow-hidden flex items-center justify-center">
+    
+    <img src="فن اللامبالاه.jpg" alt="فن اللامبالاة"
+         class="h-full w-full object-cover rounded-2xl">
+
+    <span class="absolute top-4 right-4 bg-white/90 backdrop-blur text-deeppink text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+        رواية
+    </span>
+
+</div>
+                    <div class="pt-6 pb-2 px-2 text-center">
+                        <h3 class="font-bold text-textdark text-xl mb-1 truncate">فن اللامبالاة</h3>
+                        <p class="text-sm text-gray-400 mb-5">مارك مانسون</p>
+                        <div class="flex justify-between items-center text-sm mb-6 px-2">
+                            <span class="text-green-600 bg-green-50 px-3 py-1 rounded-full font-semibold"><i class="fa-solid fa-circle-check text-xs ml-1"></i> متاح </span>
+                            <span class="text-gray-600 font-medium"><i class="fa-solid fa-star text-gold text-xs ml-1"></i> 4.6</span>
+                        </div>
+                        <button class="w-full bg-softpink text-deeppink hover:bg-deeppink hover:text-white font-bold py-3 rounded-xl transition-colors pointer-events-none">
+                            احجز الآن
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Book 6 -->
+                <div onclick="window.location.href='auth.html'" class="bg-white rounded-3xl overflow-hidden border border-gray-100 premium-shadow card-hover group p-4 cursor-pointer">
+                    <div class="h-64 bg-softpink rounded-2xl relative overflow-hidden flex items-center justify-center">
+    
+    <img src="الخيميائي.jpg" alt="الخيميائي"
+         class="h-full w-full object-cover rounded-2xl">
+
+    <span class="absolute top-4 right-4 bg-white/90 backdrop-blur text-deeppink text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+        رواية
+    </span>
+
+</div>
+                    <div class="pt-6 pb-2 px-2 text-center">
+                        <h3 class="font-bold text-textdark text-xl mb-1 truncate">الخيميائي</h3>
+                        <p class="text-sm text-gray-400 mb-5">باولو كويلو</p>
+                        <div class="flex justify-between items-center text-sm mb-6 px-2">
+                            <span class="text-green-600 bg-green-50 px-3 py-1 rounded-full font-semibold"><i class="fa-solid fa-circle-check text-xs ml-1"></i> متاح </span>
+                            <span class="text-gray-600 font-medium"><i class="fa-solid fa-star text-gold text-xs ml-1"></i> 4.9</span>
+                        </div>
+                        <button class="w-full bg-softpink text-deeppink hover:bg-deeppink hover:text-white font-bold py-3 rounded-xl transition-colors pointer-events-none">
+                            احجز الآن
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Book 7 -->
+                <div onclick="window.location.href='auth.html'" class="bg-white rounded-3xl overflow-hidden border border-gray-100 premium-shadow card-hover group p-4 cursor-pointer">
+                    <div class="h-64 bg-softpink rounded-2xl relative overflow-hidden flex items-center justify-center">
+    
+    <img src="مقدمه في الخوارزميات.jpg" alt="مقدمة في الخوارزميات"
+         class="h-full w-full object-cover rounded-2xl">
+
+    <span class="absolute top-4 right-4 bg-white/90 backdrop-blur text-deeppink text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+        رواية
+    </span>
+
+</div>
+                    <div class="pt-6 pb-2 px-2 text-center">
+                        <h3 class="font-bold text-textdark text-xl mb-1 truncate">مقدمة في الخوارزميات</h3>
+                        <p class="text-sm text-gray-400 mb-5">توماس كورمين</p>
+                        <div class="flex justify-between items-center text-sm mb-6 px-2">
+                            <span class="text-green-600 bg-green-50 px-3 py-1 rounded-full font-semibold"><i class="fa-solid fa-circle-check text-xs ml-1"></i> متاح </span>
+                            <span class="text-gray-600 font-medium"><i class="fa-solid fa-star text-gold text-xs ml-1"></i> 4.8</span>
+                        </div>
+                        <button class="w-full bg-softpink text-deeppink hover:bg-deeppink hover:text-white font-bold py-3 rounded-xl transition-colors pointer-events-none">
+                            احجز الآن
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Book 8 -->
+                <div onclick="window.location.href='auth.html'" class="bg-white rounded-3xl overflow-hidden border border-gray-100 premium-shadow card-hover group p-4 cursor-pointer">
+                    <div class="h-64 bg-softpink rounded-2xl relative overflow-hidden flex items-center justify-center">
+    
+    <img src="مقدمه ابن خلدون.jpg" alt="مقدمة ابن خلدون"
+         class="h-full w-full object-cover rounded-2xl">
+
+    <span class="absolute top-4 right-4 bg-white/90 backdrop-blur text-deeppink text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+        تاريخ
+    </span>
+
+</div>
+                    <div class="pt-6 pb-2 px-2 text-center">
+                        <h3 class="font-bold text-textdark text-xl mb-1 truncate">مقدمة ابن خلدون</h3>
+                        <p class="text-sm text-gray-400 mb-5">ابن خلدون</p>
+                        <div class="flex justify-between items-center text-sm mb-6 px-2">
+                            <span class="text-green-600 bg-green-50 px-3 py-1 rounded-full font-semibold"><i class="fa-solid fa-circle-check text-xs ml-1"></i> متاح </span>
+                            <span class="text-gray-600 font-medium"><i class="fa-solid fa-star text-gold text-xs ml-1"></i> 4.9</span>
+                        </div>
+                        <button class="w-full bg-softpink text-deeppink hover:bg-deeppink hover:text-white font-bold py-3 rounded-xl transition-colors pointer-events-none">
+                            احجز الآن
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Pagination (Dynamic) -->
+            <div id="pagination-container" class="flex justify-center items-center mt-16 gap-2">
+                <!-- سيتم ملء هذا القسم برمجياً بواسطة JavaScript -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-pink-100 text-gray-600 py-16">
+        <div class="container mx-auto px-6 max-w-7xl grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center gap-3 mb-6">
+                    <img src="1222250.png" alt="Book Nest Icon" class="h-10 w-auto object-contain">
+                    <div class="text-2xl font-bold tracking-widest text-[#172c42] flex items-center">
+                        BOOK<span class="text-gold text-xl mx-1.5" style="line-height: 1;">✦</span>NEST
+                    </div>
+                </div>
+                <p class="text-sm mb-8 leading-loose max-w-md text-gray-500 font-medium">
+                    مكتبة Book Nest توفر بيئة قراءة عصرية تعتمد على التكنولوجيا لتسهيل الوصول للمعلومات، مع تصميم يجمع بين الأناقة والبساطة لضمان راحة الزوار والأعضاء.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-softpink text-deeppink flex items-center justify-center hover:bg-deeppink hover:text-white transition shadow-sm"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-softpink text-deeppink flex items-center justify-center hover:bg-deeppink hover:text-white transition shadow-sm"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-softpink text-deeppink flex items-center justify-center hover:bg-deeppink hover:text-white transition shadow-sm"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="text-deeppink font-bold mb-6 text-lg">روابط سريعة</h4>
+                <ul class="space-y-4 text-sm font-medium">
+                   <li><a href="index.html" class="hover:text-gold transition">الرئيسية</a></li>
+                    <li><a href="services.html" class="hover:text-gold transition">خدمات المكتبة</a></li>
+                    <li><a href="Terms.html" class="hover:text-gold transition">شروط الاستعارة</a></li>
+                    <li><a href="auth.html" class="hover:text-gold transition">انضم إلينا</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-deeppink font-bold mb-6 text-lg">تواصل معنا</h4>
+                <ul class="space-y-4 text-sm font-medium">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot mt-1 text-gold"></i>
+                        <span>شارع المعرفة، الحي الجامعي</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone text-gold"></i>
+                        <span dir="ltr" class="text-gray-600">+20 123 456 7890</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-envelope text-gold"></i>
+                        <span>info@booknest.com</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 mt-16 pt-8 border-t border-pink-50 text-center text-sm font-medium text-gray-400">
+            <p>&copy; 2024 Book Nest Library. صُنع بشغف للقراءة.</p>
+        </div>
+    </footer>
+
+    <!-- Pagination Script -->
+    <script>
+        const totalPages = 12;
+        
+        // 1. قراءة رقم الصفحة الحالي من رابط الموقع (URL)
+        const urlParams = new URLSearchParams(window.location.search);
+        let currentPage = parseInt(urlParams.get('page')) || 1;
+
+        // التأكد من أن رقم الصفحة منطقي (بين 1 و 12)
+        if (currentPage < 1) currentPage = 1;
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        function renderPagination() {
+            const container = document.getElementById('pagination-container');
+            container.innerHTML = '';
+
+            // زر السابق (يمين في العربية)
+            const prevBtn = document.createElement('button');
+            prevBtn.className = `w-10 h-10 rounded-full bg-white border border-gray-200 transition flex items-center justify-center premium-shadow ${currentPage === 1 ? 'text-gray-300 cursor-not-allowed opacity-50' : 'text-gray-500 hover:bg-pink-50 hover:text-deeppink'}`;
+            prevBtn.innerHTML = '<i class="fa-solid fa-chevron-right text-sm"></i>';
+            prevBtn.disabled = currentPage === 1;
+            prevBtn.onclick = () => { if (currentPage > 1) changePage(currentPage - 1); };
+            container.appendChild(prevBtn);
+
+            // منطق حساب الصفحات المعروضة
+            let startPage = Math.max(1, currentPage - 1);
+            let endPage = Math.min(totalPages, currentPage + 1);
+
+            if (currentPage === 1) {
+                endPage = Math.min(3, totalPages);
+            } else if (currentPage === totalPages) {
+                startPage = Math.max(1, totalPages - 2);
+            }
+
+            // الصفحة الأولى ونقاط الحذف
+            if (startPage > 1) {
+                container.appendChild(createPageBtn(1));
+                if (startPage > 2) {
+                    const ellipsis = document.createElement('span');
+                    ellipsis.className = 'text-gray-400 px-2 font-bold tracking-widest';
+                    ellipsis.innerText = '...';
+                    container.appendChild(ellipsis);
+                }
+            }
+
+            // أرقام الصفحات
+            for (let i = startPage; i <= endPage; i++) {
+                container.appendChild(createPageBtn(i));
+            }
+
+            // الصفحة الأخيرة ونقاط الحذف
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) {
+                    const ellipsis = document.createElement('span');
+                    ellipsis.className = 'text-gray-400 px-2 font-bold tracking-widest';
+                    ellipsis.innerText = '...';
+                    container.appendChild(ellipsis);
+                }
+                container.appendChild(createPageBtn(totalPages));
+            }
+
+            // زر التالي (يسار في العربية)
+            const nextBtn = document.createElement('button');
+            nextBtn.className = `w-10 h-10 rounded-full bg-white border border-gray-200 transition flex items-center justify-center premium-shadow ${currentPage === totalPages ? 'text-gray-300 cursor-not-allowed opacity-50' : 'text-gray-500 hover:bg-pink-50 hover:text-deeppink'}`;
+            nextBtn.innerHTML = '<i class="fa-solid fa-chevron-left text-sm"></i>';
+            nextBtn.disabled = currentPage === totalPages;
+            nextBtn.onclick = () => { if (currentPage < totalPages) changePage(currentPage + 1); };
+            container.appendChild(nextBtn);
+        }
+
+        function createPageBtn(page) {
+            const btn = document.createElement('button');
+            if (page === currentPage) {
+                btn.className = 'w-10 h-10 rounded-full bg-deeppink text-white font-bold shadow-md flex items-center justify-center transform scale-110 transition-transform cursor-default';
+            } else {
+                btn.className = 'w-10 h-10 rounded-full bg-white border border-gray-200 text-gray-600 hover:bg-pink-50 hover:text-deeppink transition font-bold flex items-center justify-center premium-shadow';
+                btn.onclick = () => changePage(page);
+            }
+            btn.innerText = page;
+            return btn;
+        }
+
+        function changePage(page) {
+            // 2. توجيه المستخدم فعلياً للرابط مع رقم الصفحة الجديدة (إعادة تحميل الصفحة)
+            window.location.href = `top-books.html?page=${page}`;
+        }
+
+        // تهيئة الترقيم عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', renderPagination);
+    </script>
+</body>
+</html>

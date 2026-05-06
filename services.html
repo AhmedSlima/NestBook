@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدماتنا - Book Nest</title>
+    
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deeppink: '#8A4F66', /* Elegant Mauve / Deep Rose */
+                        softpink: '#FDF7F8', /* Very light aesthetic pink background */
+                        gold: '#D4AF37',
+                        lightgold: '#F0D999',
+                        textdark: '#3B2830', /* Warm dark gray/brown for text */
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FDF7F8;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(138, 79, 102, 0.1);
+        }
+        .premium-shadow {
+            box-shadow: 0 10px 40px -10px rgba(138, 79, 102, 0.08);
+        }
+        .service-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px rgba(138, 79, 102, 0.15);
+        }
+        .page-header-pattern {
+            background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="font-sans text-textdark antialiased selection:bg-gold selection:text-white">
+
+    <!-- Navbar (Glassmorphism) -->
+    <nav class="glass-nav sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <img src="1222250.png" alt="Book Nest Icon" class="h-20 md:h-26 w-auto object-contain">
+                <div class="text-2xl font-bold tracking-widest text-[#172c42] flex items-center">
+                    BOOK<span class="text-gold text-xl mx-1.5" style="line-height: 1;">✦</span>NEST
+                </div>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-10 space-x-reverse items-center font-medium text-sm text-textdark">
+                <a href="index.html" class="hover:text-deeppink transition">الرئيسية</a>
+                <a href="#" class="text-deeppink font-bold transition border-b-2 border-deeppink pb-1">خدماتنا</a>
+                <a href="top-books.html" class="hover:text-deeppink transition">الأكثر قراءة</a>
+                <a href="system-roles.html" class="hover:text-deeppink transition">نظام الإدارة</a>
+            </div>
+
+            <!-- Login/Register -->
+            <div class="hidden md:flex gap-4 items-center">
+                <a href="auth.html?tab=login" class="text-deeppink hover:text-gold font-bold transition">
+                    تسجيل الدخول
+                </a>
+                <a href="auth.html?tab=register" class="bg-deeppink text-white hover:bg-[#723f53] font-bold py-2.5 px-6 rounded-full shadow-lg shadow-pink-900/20 transition-all">
+                    عضوية جديدة
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-2xl text-deeppink">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="relative py-24 lg:py-32 overflow-hidden border-b border-pink-100">
+        <div class="absolute inset-0 z-0 page-header-pattern opacity-10"></div>
+        <div class="absolute inset-0 z-0 bg-gradient-to-b from-softpink via-softpink/95 to-softpink"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <span class="inline-block py-1 px-4 rounded-full bg-white text-gold text-sm font-bold mb-6 border border-pink-100 shadow-sm">
+                <i class="fa-solid fa-gem ml-1"></i> خدمات متكاملة
+            </span>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 text-deeppink tracking-tight">
+                ماذا نقدم لك في <span class="text-gold">Book Nest؟</span>
+            </h1>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-600 leading-relaxed font-light">
+                نجمع بين عراقة المكتبات التقليدية والتكنولوجيا الحديثة لنقدم لك باقة من الخدمات الذكية التي تجعل رحلة بحثك وقراءتك أسهل وأكثر متعة.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Services - Detailed Sections -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6 max-w-7xl space-y-24">
+            
+            <!-- Service Block 1: Smart Booking -->
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-deeppink transform translate-x-4 translate-y-4 rounded-[2.5rem] opacity-10"></div>
+                        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=800&auto=format&fit=crop" alt="Smart Booking" class="relative rounded-[2.5rem] premium-shadow object-cover h-[400px] w-full">
+                        <div class="absolute -bottom-8 -right-8 bg-white p-6 rounded-3xl premium-shadow border border-pink-50">
+                            <i class="fa-solid fa-calendar-check text-4xl text-gold"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 space-y-6">
+                    <div class="inline-flex items-center justify-center w-12 h-12 bg-pink-50 text-deeppink rounded-xl mb-2">
+                        <span class="font-bold text-xl">01</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-deeppink">نظام الحجز والاستعارة الذكي</h2>
+                    <p class="text-gray-600 text-lg leading-relaxed">
+                        لا داعي للانتظار طويلاً، يمكنك الآن إدارة كتبك المفضلة بضغطة زر. نظامنا مصمم لضمان حصولك على الكتاب الذي تريده في الوقت المناسب.
+                    </p>
+                    <ul class="space-y-4 pt-4">
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 bg-gold/20 p-1.5 rounded-full"><i class="fa-solid fa-check text-gold text-sm"></i></div>
+                            <div>
+                                <h4 class="font-bold text-textdark">قوائم الانتظار الآلية</h4>
+                                <p class="text-sm text-gray-500 mt-1">احجز كتاباً مستعاراً وسيقوم النظام بإرسال إشعار فور توفره.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 bg-gold/20 p-1.5 rounded-full"><i class="fa-solid fa-check text-gold text-sm"></i></div>
+                            <div>
+                                <h4 class="font-bold text-textdark">تتبع الاستعارات</h4>
+                                <p class="text-sm text-gray-500 mt-1">لوحة تحكم خاصة بك لمتابعة مواعيد الإرجاع وتجنب التأخير.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service Block 2: Digital Content & Search -->
+            <div class="flex flex-col lg:flex-row-reverse items-center gap-16">
+                <div class="lg:w-1/2">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gold transform -translate-x-4 translate-y-4 rounded-[2.5rem] opacity-10"></div>
+                        <img src="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?q=80&w=800&auto=format&fit=crop" alt="Digital Library" class="relative rounded-[2.5rem] premium-shadow object-cover h-[400px] w-full">
+                        <div class="absolute -bottom-8 -left-8 bg-white p-6 rounded-3xl premium-shadow border border-pink-50">
+                            <i class="fa-solid fa-laptop-file text-4xl text-deeppink"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 space-y-6">
+                    <div class="inline-flex items-center justify-center w-12 h-12 bg-pink-50 text-deeppink rounded-xl mb-2">
+                        <span class="font-bold text-xl">02</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-deeppink">المكتبة الرقمية والبحث المتقدم</h2>
+                    <p class="text-gray-600 text-lg leading-relaxed">
+                        الوصول إلى المعرفة لم يكن يوماً بهذه السهولة. نوفر لك أدوات بحث قوية ونسخاً رقمية لتكمل قراءتك في أي مكان.
+                    </p>
+                    <ul class="space-y-4 pt-4">
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 bg-deeppink/10 p-1.5 rounded-full"><i class="fa-solid fa-check text-deeppink text-sm"></i></div>
+                            <div>
+                                <h4 class="font-bold text-textdark">فلاتر بحث دقيقة</h4>
+                                <p class="text-sm text-gray-500 mt-1">ابحث بالـ ISBN، المؤلف، سنة النشر أو التصنيف للوصول السريع.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 bg-deeppink/10 p-1.5 rounded-full"><i class="fa-solid fa-check text-deeppink text-sm"></i></div>
+                            <div>
+                                <h4 class="font-bold text-textdark">ملفات PDF قابلة للتحميل</h4>
+                                <p class="text-sm text-gray-500 mt-1">العديد من الكتب متاحة بنسخ إلكترونية يمكنك تحميلها وقراءتها مباشرة.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service Block 3: Management System -->
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-deeppink transform translate-x-4 translate-y-4 rounded-[2.5rem] opacity-10"></div>
+                        <img src="https://images.unsplash.com/photo-1544377193-33dcf4d68fb5?q=80&w=800&auto=format&fit=crop" alt="Library Management" class="relative rounded-[2.5rem] premium-shadow object-cover h-[400px] w-full">
+                        <div class="absolute -bottom-8 -right-8 bg-white p-6 rounded-3xl premium-shadow border border-pink-50">
+                            <i class="fa-solid fa-barcode text-4xl text-gold"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 space-y-6">
+                    <div class="inline-flex items-center justify-center w-12 h-12 bg-pink-50 text-deeppink rounded-xl mb-2">
+                        <span class="font-bold text-xl">03</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-deeppink">نظام الإدارة والدفع الإلكتروني</h2>
+                    <p class="text-gray-600 text-lg leading-relaxed">
+                        نظام خلفي قوي يضمن سير العمل بدقة وشفافية، من إدارة العمليات اليومية وحتى الحسابات المالية الدقيقة.
+                    </p>
+                    <ul class="space-y-4 pt-4">
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 bg-gold/20 p-1.5 rounded-full"><i class="fa-solid fa-check text-gold text-sm"></i></div>
+                            <div>
+                                <h4 class="font-bold text-textdark">التعامل بالـ Barcode</h4>
+                                <p class="text-sm text-gray-500 mt-1">تسريع عمليات الاستعارة والإرجاع باستخدام الماسحات الضوئية.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 bg-gold/20 p-1.5 rounded-full"><i class="fa-solid fa-check text-gold text-sm"></i></div>
+                            <div>
+                                <h4 class="font-bold text-textdark">التتبع الآلي للغرامات</h4>
+                                <p class="text-sm text-gray-500 mt-1">حساب تلقائي لغرامات التأخير وعرضها في كشف حساب العضو مع توفير بوابات دفع آمنة.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Additional Features Grid -->
+    <section class="py-24 bg-softpink border-t border-pink-100">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-deeppink mb-4">لماذا تختار منصتنا؟</h2>
+                <div class="h-1 w-16 bg-gold mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl premium-shadow text-center service-card border border-white">
+                    <div class="w-16 h-16 mx-auto bg-pink-50 text-deeppink rounded-full flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-textdark mb-3">أمان وموثوقية</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">بنية تحتية قوية تحافظ على سرية بيانات الأعضاء ومعلومات الدفع.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-3xl premium-shadow text-center service-card border border-white">
+                    <div class="w-16 h-16 mx-auto bg-pink-50 text-deeppink rounded-full flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-textdark mb-3">سرعة في الأداء</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">واجهة مستخدم سريعة الاستجابة مصممة لتوفير وقتك وجهدك.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-3xl premium-shadow text-center service-card border border-white">
+                    <div class="w-16 h-16 mx-auto bg-pink-50 text-deeppink rounded-full flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-textdark mb-3">دعم فني مستمر</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">فريق دعم متواجد لحل أي مشكلة تقنية تواجه الأعضاء أو الإدارة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-deeppink relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <h2 class="text-4xl font-bold text-white mb-6">مستعد للبدء في رحلتك المعرفية؟</h2>
+            <p class="text-white/80 text-lg mb-10 max-w-2xl mx-auto">انضم إلى آلاف القراء واستفد من خدمات مكتبة Book Nest الذكية اليوم.</p>
+           <button onclick="window.location.href='auth.html'"
+        class="bg-gold text-white hover:bg-yellow-500 font-bold py-4 px-12 rounded-full transition shadow-xl shadow-black/20 text-lg">
+    أنشئ حسابك الآن <i class="fa-solid fa-arrow-left mr-2"></i>
+</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-pink-100 text-gray-600 py-16">
+        <div class="container mx-auto px-6 max-w-7xl grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center gap-3 mb-6">
+                    <img src="1222250.png" alt="Book Nest Icon" class="h-10 w-auto object-contain">
+                    <div class="text-2xl font-bold tracking-widest text-[#172c42] flex items-center">
+                        BOOK<span class="text-gold text-xl mx-1.5" style="line-height: 1;">✦</span>NEST
+                    </div>
+                </div>
+                <p class="text-sm mb-8 leading-loose max-w-md text-gray-500 font-medium">
+                    مكتبة Book Nest توفر بيئة قراءة عصرية تعتمد على التكنولوجيا لتسهيل الوصول للمعلومات، مع تصميم يجمع بين الأناقة والبساطة لضمان راحة الزوار والأعضاء.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-softpink text-deeppink flex items-center justify-center hover:bg-deeppink hover:text-white transition shadow-sm"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-softpink text-deeppink flex items-center justify-center hover:bg-deeppink hover:text-white transition shadow-sm"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-softpink text-deeppink flex items-center justify-center hover:bg-deeppink hover:text-white transition shadow-sm"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="text-deeppink font-bold mb-6 text-lg">روابط سريعة</h4>
+                <ul class="space-y-4 text-sm font-medium">
+                   <li><a href="index.html" class="hover:text-gold transition">الرئيسية</a></li>
+                    <li><a href="services.html" class="hover:text-gold transition">خدمات المكتبة</a></li>
+                    <li><a href="Terms.html" class="hover:text-gold transition">شروط الاستعارة</a></li>
+                    <li><a href="auth.html" class="hover:text-gold transition">انضم إلينا</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-deeppink font-bold mb-6 text-lg">تواصل معنا</h4>
+                <ul class="space-y-4 text-sm font-medium">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot mt-1 text-gold"></i>
+                        <span>شارع المعرفة، الحي الجامعي</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone text-gold"></i>
+                        <span dir="ltr" class="text-gray-600">+20 123 456 7890</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-envelope text-gold"></i>
+                        <span>info@booknest.com</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 mt-16 pt-8 border-t border-pink-50 text-center text-sm font-medium text-gray-400">
+            <p>&copy; 2024 Book Nest Library. صُنع بشغف للقراءة.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

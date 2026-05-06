@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شروط الاستعارة - Book Nest</title>
+    
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deeppink: '#8A4F66', /* Elegant Mauve / Deep Rose */
+                        softpink: '#FDF7F8', /* Very light aesthetic pink background */
+                        gold: '#D4AF37',
+                        lightgold: '#F0D999',
+                        textdark: '#3B2830', /* Warm dark gray/brown for text */
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FDF7F8;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(138, 79, 102, 0.1);
+        }
+        .premium-shadow {
+            box-shadow: 0 10px 40px -10px rgba(138, 79, 102, 0.08);
+        }
+        .term-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .term-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px rgba(138, 79, 102, 0.15);
+        }
+        .page-header-pattern {
+            background-image: url('https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="font-sans text-textdark antialiased selection:bg-gold selection:text-white">
+
+    <!-- Navbar (Glassmorphism) -->
+    <nav class="glass-nav sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <img src="1222250.png" alt="Book Nest Icon" class="h-20 md:h-24 w-auto object-contain">
+                <div class="text-2xl font-bold tracking-widest text-[#172c42] flex items-center">
+                    BOOK<span class="text-gold text-xl mx-1.5" style="line-height: 1;">✦</span>NEST
+                </div>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-10 space-x-reverse items-center font-medium text-sm text-textdark">
+                <a href="index.html" class="hover:text-deeppink transition">الرئيسية</a>
+                <a href="services.html" class="hover:text-deeppink transition">خدماتنا</a>
+                <a href="top-books.html" class="hover:text-deeppink transition">الأكثر قراءة</a>
+                <a href="system-roles.html" class="hover:text-deeppink transition">نظام الإدارة</a>
+            </div>
+
+            <!-- Login/Register Container -->
+            <div class="hidden md:flex gap-4 items-center">
+                <a href="auth.html?tab=login" class="text-deeppink hover:text-gold font-bold transition">
+                    تسجيل الدخول
+                </a>
+                <a href="auth.html?tab=register" class="bg-deeppink text-white hover:bg-[#723f53] font-bold py-2.5 px-6 rounded-full shadow-lg shadow-pink-900/20 transition-all">
+                    عضوية جديدة
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-2xl text-deeppink">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="relative py-24 lg:py-32 overflow-hidden border-b border-pink-100">
+        <div class="absolute inset-0 z-0 page-header-pattern opacity-10"></div>
+        <div class="absolute inset-0 z-0 bg-gradient-to-b from-softpink via-softpink/95 to-softpink"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <span class="inline-block py-1 px-4 rounded-full bg-white text-gold text-sm font-bold mb-6 border border-pink-100 shadow-sm">
+                <i class="fa-solid fa-scale-balanced text-deeppink ml-1"></i> القوانين واللوائح
+            </span>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 text-deeppink tracking-tight">
+                شروط <span class="text-gold">الاستعارة</span>
+            </h1>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-600 leading-relaxed font-light">
+                لضمان تجربة عادلة ومفيدة لجميع أعضاء مكتبة Book Nest، يرجى قراءة شروط وقوانين الاستعارة التالية والالتزام بها.
+            </p>
+        </div>
+    </header>
+
+    <!-- Terms and Conditions Content -->
+    <section class="py-20 bg-softpink">
+        <div class="container mx-auto px-6 max-w-5xl">
+            
+            <div class="grid grid-cols-1 gap-8">
+                
+                <!-- Term 1: Membership -->
+                <div class="bg-white rounded-3xl p-8 md:p-10 premium-shadow border border-pink-50 term-card relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-2 h-full bg-deeppink transition-all group-hover:w-3"></div>
+                    <div class="flex items-start gap-6">
+                        <div class="w-16 h-16 shrink-0 bg-pink-50 text-deeppink rounded-2xl flex items-center justify-center text-3xl">
+                            <i class="fa-solid fa-id-card-clip"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-textdark mb-3">1. أهلية العضوية</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                الاستعارة متاحة فقط للأعضاء المسجلين الذين يمتلكون بطاقة عضوية (كارنيه) سارية المفعول. لا يجوز استخدام بطاقة العضوية من قبل شخص آخر غير صاحبها، وفي حالة فقدان البطاقة يجب إبلاغ أمين المكتبة فوراً لتجنب حظر الحساب.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Term 2: Borrowing Limits -->
+                <div class="bg-white rounded-3xl p-8 md:p-10 premium-shadow border border-pink-50 term-card relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-2 h-full bg-gold transition-all group-hover:w-3"></div>
+                    <div class="flex items-start gap-6">
+                        <div class="w-16 h-16 shrink-0 bg-yellow-50 text-gold rounded-2xl flex items-center justify-center text-3xl">
+                            <i class="fa-solid fa-book-hashtag"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-textdark mb-3">2. الحد الأقصى ومدة الاستعارة</h3>
+                            <ul class="space-y-3 text-gray-600 leading-relaxed list-disc list-inside pr-4 marker:text-gold">
+                                <li>يُسمح للعضو باستعارة <strong>3 كتب كحد أقصى</strong> في المرة الواحدة.</li>
+                                <li>المدة القياسية للاستعارة هي <strong>14 يوماً</strong>.</li>
+                                <li>يُسمح بتجديد فترة الاستعارة مرة واحدة (لمدة 7 أيام إضافية) بشرط ألا يكون الكتاب مطلوباً أو محجوزاً من قبل عضو آخر.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Term 3: Fines -->
+                <div class="bg-white rounded-3xl p-8 md:p-10 premium-shadow border border-pink-50 term-card relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-2 h-full bg-red-400 transition-all group-hover:w-3"></div>
+                    <div class="flex items-start gap-6">
+                        <div class="w-16 h-16 shrink-0 bg-red-50 text-red-500 rounded-2xl flex items-center justify-center text-3xl">
+                            <i class="fa-solid fa-file-invoice-dollar"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-textdark mb-3">3. غرامات التأخير</h3>
+                            <p class="text-gray-600 leading-relaxed mb-3">
+                                يحرص النظام الآلي على تتبع مواعيد الإرجاع. في حال التأخر عن الموعد المحدد لإرجاع الكتاب:
+                            </p>
+                            <div class="bg-red-50/50 rounded-xl p-4 border border-red-100">
+                                <p class="text-red-700 font-bold text-lg flex items-center gap-2">
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+                                    يتم احتساب غرامة مالية قدرها (5 جنيهات) عن كل يوم تأخير.
+                                </p>
+                            </div>
+                            <p class="text-gray-600 mt-3 text-sm">
+                                * لن يُسمح للعضو بإجراء أي استعارة جديدة حتى يتم سداد جميع الغرامات المتراكمة عبر بوابة الدفع في لوحة التحكم.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Term 4: Reservations -->
+                <div class="bg-white rounded-3xl p-8 md:p-10 premium-shadow border border-pink-50 term-card relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-2 h-full bg-blue-400 transition-all group-hover:w-3"></div>
+                    <div class="flex items-start gap-6">
+                        <div class="w-16 h-16 shrink-0 bg-blue-50 text-blue-500 rounded-2xl flex items-center justify-center text-3xl">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-textdark mb-3">4. سياسة الحجز وقوائم الانتظار</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                إذا كان الكتاب الذي تبحث عنه مستعاراً، يمكنك إضافته لقائمة الانتظار عبر نظام الحجز الذكي.
+                            </p>
+                            <ul class="space-y-3 mt-3 text-gray-600 leading-relaxed list-disc list-inside pr-4 marker:text-blue-400">
+                                <li>عند توفر الكتاب، سيتم إرسال إشعار فوري لك.</li>
+                                <li>يُمنح العضو مهلة <strong>48 ساعة</strong> كحد أقصى للقدوم واستلام الكتاب.</li>
+                                <li>في حال انقضاء المهلة دون استلام الكتاب، يتم إلغاء الحجز تلقائياً وينتقل الحق للعضو التالي في قائمة الانتظار.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Term 5: Damage and Loss -->
+                <div class="bg-white rounded-3xl p-8 md:p-10 premium-shadow border border-pink-50 term-card relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-2 h-full bg-gray-600 transition-all group-hover:w-3"></div>
+                    <div class="flex items-start gap-6">
+                        <div class="w-16 h-16 shrink-0 bg-gray-100 text-gray-600 rounded-2xl flex items-center justify-center text-3xl">
+                            <i class="fa-solid fa-book-skull"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-textdark mb-3">5. التلف والفقدان</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                العضو مسؤول مسؤولية كاملة عن الحفاظ على سلامة الكتب المستعارة. يُمنع منعاً باتاً الكتابة في الكتب أو طي صفحاتها. في حالة <strong>فقدان الكتاب أو إتلافه</strong>، يُلزم العضو بدفع تكلفة شراء نسخة جديدة من الكتاب بالإضافة إلى رسوم إدارية يقدرها أمين المكتبة، وقد يعرض الحساب للإيقاف.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Acknowledgment Note -->
+            <div class="mt-12 text-center bg-white p-6 rounded-2xl border border-pink-100 premium-shadow">
+                <p class="text-deeppink font-semibold flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-circle-info text-gold"></i>
+                    ملاحظة: يحق لإدارة Book Nest تعديل هذه الشروط في أي وقت، وسيتم إشعار الأعضاء بأي تحديثات.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-pink-100 text-gray-600 py-16">
+        <div class="container mx-auto px-6 max-w-7xl grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center gap-3 mb-6">
+                    <img src="1222250.png" alt="Book Nest Icon" class="h-10 w-auto object-contain">
+                    <div class="text-2xl font-bold tracking-widest text-[#172c42] flex items-center">
+                        BOOK<span class="text-gold text-xl mx-1.5" style="line-height: 1;">✦</span>NEST
+                    </div>
+                </div>
+                <p class="text-sm mb-8 leading-loose max-w-md text-gray-500 font-medium">
+                    مكتبة Book Nest توفر بيئة قراءة عصرية تعتمد على التكنولوجيا لتسهيل الوصول للمعلومات، مع تصميم يجمع بين الأناقة والبساطة لضمان راحة الزوار والأعضاء.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-softpink text-deeppink flex items-center justify-center hover:bg-deeppink hover:text-white transition shadow-sm"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-softpink text-deeppink flex items-center justify-center hover:bg-deeppink hover:text-white transition shadow-sm"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-softpink text-deeppink flex items-center justify-center hover:bg-deeppink hover:text-white transition shadow-sm"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="text-deeppink font-bold mb-6 text-lg">روابط سريعة</h4>
+                <ul class="space-y-4 text-sm font-medium">
+                    <li><a href="index.html" class="hover:text-gold transition">الرئيسية</a></li>
+                    <li><a href="services.html" class="hover:text-gold transition">خدمات المكتبة</a></li>
+                    <li><a href="terms.html" class="text-gold transition font-bold">شروط الاستعارة</a></li>
+                    <li><a href="auth.html?tab=register" class="hover:text-gold transition">انضم إلينا</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-deeppink font-bold mb-6 text-lg">تواصل معنا</h4>
+                <ul class="space-y-4 text-sm font-medium">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot mt-1 text-gold"></i>
+                        <span>شارع المعرفة، الحي الجامعي</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone text-gold"></i>
+                        <span dir="ltr" class="text-gray-600">+20 123 456 7890</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-envelope text-gold"></i>
+                        <span>info@booknest.com</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 mt-16 pt-8 border-t border-pink-50 text-center text-sm font-medium text-gray-400">
+            <p>&copy; 2024 Book Nest Library. صُنع بشغف للقراءة.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
